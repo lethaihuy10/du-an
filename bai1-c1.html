@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài 1 - Cách 1</title>
+</head>
+<body>
+  <script>
+    const input = prompt("Nhập số nguyên n:");
+    const n = Number(input);
+
+    if (!Number.isInteger(n) || n < 1) {
+      console.log("Vui lòng nhập một số nguyên dương hợp lệ!");
+    } else {
+      let tongUocN = 0;
+      for (let i = 1; i <= n / 2; i++) {
+        if (n % i === 0) {
+          tongUocN += i;
+        }
+      }
+      const laSoHoanHao = n > 1 && tongUocN === n;
+      console.log(n + (laSoHoanHao ? " là số hoàn hảo." : " không phải là số hoàn hảo."));
+
+      const danhSach = [];
+      for (let so = 2; so <= n; so++) {
+        let tong = 0;
+        for (let uoc = 1; uoc <= so / 2; uoc++) {
+          if (so % uoc === 0) {
+            tong += uoc;
+          }
+        }
+        if (tong === so) {
+          danhSach.push(so);
+        }
+      }
+
+      console.log("Các số hoàn hảo từ 1 đến " + n + ":", danhSach.length > 0 ? danhSach.join(", ") : "Không có");
+    }
+  </script>
+</body>
+</html>
