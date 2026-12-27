@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #f6f5ef;
+            --card-bg: #ffffff;
+            --img-bg: #e8e7e0;
+            --text-primary: #111111;
+            --text-muted: #787774;
+            --badge-bg: #dcdbd3;
+            --btn-bg: #1e3027;
+            --btn-light-bg: #f0efe8;
+            --btn-light-hover: #e2e1d8;
+            --border-color: #e2e1d8;
+            --radius-card: 16px;
+            --radius-inner: 12px;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding: 24px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+
+        .site-header {
+            padding: 10px 0 40px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            float: left;
+        }
+
+        .logo sup {
+            font-size: 11px;
+            vertical-align: super;
+        }
+
+        .main-nav {
+            float: left;
+            margin-left: 50px;
+            list-style: none;
+            margin-top: 6px;
+        }
+
+        .main-nav li {
+            float: left;
+            margin-right: 36px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .main-nav a:hover {
+            opacity: 0.6;
+        }
+
+        .cart-button {
+            float: right;
+            background-color: var(--btn-bg);
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .cart-button:hover {
+            background-color: #15221c;
+        }
+
+  
+        .hero {
+            margin-bottom: 50px;
+        }
+
+        .hero-intro {
+            float: left;
+            width: 70%;
+        }
+
+        .hero-intro .tagline {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .hero-meta {
+            float: right;
+            width: 25%;
+            border-left: 1px solid var(--border-color);
+            padding-left: 24px;
+        }
+
+        .hero-meta .counter {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .hero-meta p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+
+        .products-section {
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            float: left;
+        }
+
+        .product-count {
+            font-size: 13px;
+            color: var(--text-muted);
+            float: right;
+            margin-top: 8px;
+        }
+
+        .product-grid {
+            margin-left: -12px;
+            margin-right: -12px;
+        }
+
+        .product-card {
+            float: left;
+            width: 33.333%;
+            padding: 12px;
+        }
+
+        .product-card-inner {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-card);
+            padding: 8px;
+            height: 100%;
+        }
+
+        .card-media {
+            background-color: var(--img-bg);
+            border-radius: var(--radius-inner);
+            height: 210px;
+            position: relative;
+            text-align: center;
+        }
+
+        .badge-favorite {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background-color: var(--badge-bg);
+            color: #333333;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .item-code {
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            font-size: 12px;
+            color: #8c8b82;
+            font-weight: 500;
+        }
+
+        .card-media img {
+            max-height: 120px;
+            max-width: 80%;
+            margin-top: 45px;
+        }
+
+
+        .card-body {
+            padding: 16px 12px 12px;
+        }
+
+        .category-name {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #94938c;
+            letter-spacing: 0.6px;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .product-summary {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.4;
+            height: 38px;
+        }
+
+        .card-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .product-price {
+            font-size: 15px;
+            font-weight: 700;
+            float: left;
+            margin-top: 6px;
+        }
+
+        .btn-buy {
+            float: right;
+            background-color: var(--btn-light-bg);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--btn-light-hover);
+        }
+
+        /* FOOTER */
+        .site-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-left {
+            float: left;
+        }
+
+        .footer-right {
+            float: right;
+        }
+
+        @media (max-width: 992px) {
+            .product-card {
+                width: 50%; 
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px 4%;
+            }
+            .main-nav, .hero-intro, .hero-meta, .product-card {
+                float: none;
+                width: 100%;
+            }
+            .hero-meta {
+                border-left: none;
+                border-top: 1px solid var(--border-color);
+                padding-left: 0;
+                padding-top: 16px;
+                margin-top: 20px;
+            }
+            .main-nav {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            .main-nav li {
+                margin-right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header clearfix">
+        <a href="#" class="logo">forma<sup>®</sup></a>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="#">Sản phẩm</a></li>
+                <li><a href="#">Về chúng tôi</a></li>
+                <li><a href="#">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <button class="cart-button">
+            Giỏ hàng <span>0</span>
+        </button>
+    </header>
+
+    <section class="hero clearfix">
+        <div class="hero-intro">
+            <p class="tagline">Giới thiệu</p>
+            <h1 class="hero-title">Gọn gàng hơn.<br>Cảm hứng hơn.</h1>
+            <p class="hero-desc">Những món đồ được chọn cho góc làm việc của bạn.</p>
+        </div>
+        <div class="hero-meta">
+            <div class="counter">01 — 06</div>
+            <p>Thiết kế tinh giản.<br>Trải nghiệm trọn vẹn.</p>
+        </div>
+    </section>
+
+    <main class="products-section clearfix">
+        <div class="section-header clearfix">
+            <h2 class="section-title">Sản phẩm nổi bật</h2>
+            <span class="product-count">06 sản phẩm được tuyển chọn</span>
+        </div>
+
+        <div class="product-grid clearfix">
+
+            <article class="product-card">
+                <div class="product-card-inner">
+                    <div class="card-media">
+                        <span class="badge-favorite">ĐƯỢC YÊU THÍCH</span>
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Tai nghe không dây">
+                        <span class="item-code">03</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="category-name">THIẾT BỊ & PHỤ KIỆN</p>
+                        <h3 class="product-name">Tai nghe không dây</h3>
+                        <p class="product-summary">Chống ồn chủ động, tập trung trọn vẹn.</p>
+                        <div class="card-footer clearfix">
+                            <span class="product-price">1.890.000 đ</span>
+                            <button class="btn-buy">Mua ngay ↗</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-card-inner">
+                    <div class="card-media">
+                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400" alt="Bàn phím cơ">
+                        <span class="item-code">01</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="category-name">THIẾT BỊ & PHỤ KIỆN</p>
+                        <h3 class="product-name">Bàn phím cơ</h3>
+                        <p class="product-summary">Gõ êm, thiết kế tối giản cho góc làm việc.</p>
+                        <div class="card-footer clearfix">
+                            <span class="product-price">1.290.000 đ</span>
+                            <button class="btn-buy">Mua ngay ↗</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-card-inner">
+                    <div class="card-media">
+                        <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400" alt="Loa Bluetooth">
+                        <span class="item-code">02</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="category-name">THIẾT BỊ & PHỤ KIỆN</p>
+                        <h3 class="product-name">Loa Bluetooth</h3>
+                        <p class="product-summary">Âm thanh đầy đặn trong thiết kế nhỏ gọn.</p>
+                        <div class="card-footer clearfix">
+                            <span class="product-price">890.000 đ</span>
+                            <button class="btn-buy">Mua ngay ↗</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-card-inner">
+                    <div class="card-media">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Đồng hồ thông minh">
+                        <span class="item-code">04</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="category-name">THIẾT BỊ & PHỤ KIỆN</p>
+                        <h3 class="product-name">Đồng hồ thông minh</h3>
+                        <p class="product-summary">Theo dõi vận động và nhịp sống mỗi ngày.</p>
+                        <div class="card-footer clearfix">
+                            <span class="product-price">2.490.000 đ</span>
+                            <button class="btn-buy">Mua ngay ↗</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-card-inner">
+                    <div class="card-media">
+                        <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400" alt="Chuột không dây">
+                        <span class="item-code">05</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="category-name">THIẾT BỊ & PHỤ KIỆN</p>
+                        <h3 class="product-name">Chuột không dây</h3>
+                        <p class="product-summary">Cầm nắm thoải mái, kết nối linh hoạt.</p>
+                        <div class="card-footer clearfix">
+                            <span class="product-price">490.000 đ</span>
+                            <button class="btn-buy">Mua ngay ↗</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-card-inner">
+                    <div class="card-media">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400" alt="Máy ảnh mini">
+                        <span class="item-code">06</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="category-name">THIẾT BỊ & PHỤ KIỆN</p>
+                        <h3 class="product-name">Máy ảnh mini</h3>
+                        <p class="product-summary">Lưu lại những khoảnh khắc đáng nhớ.</p>
+                        <div class="card-footer clearfix">
+                            <span class="product-price">3.290.000 đ</span>
+                            <button class="btn-buy">Mua ngay ↗</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="site-footer clearfix">
+        <div class="footer-left">forma® — Không gian tốt, ý tưởng hay.</div>
+        <div class="footer-right">2026</div>
+    </footer>
+
+</body>
+</html>
